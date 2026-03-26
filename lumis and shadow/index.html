@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='50' font-size='70' text-anchor='middle' dominant-baseline='middle' fill='%23E6BC8C'%3E🔆%3C/text%3E%3C/svg%3E">
+  <title>Lumis &amp; Shadow</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <!-- Google Fonts for body text -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: { dark: '#121212', cream: '#F5F3EF', amber: '#E6BC8C', mid: '#1a1a1a', dim: '#2a2a2a' }
+          },
+          fontFamily: {
+            display: ['Zaslia', 'Syne', 'sans-serif'],      // headlines
+            body: ['Cormorant Garamond', 'serif']            // body text
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { height: 100%; scroll-behavior: smooth; }
+    body { height: 100%; margin: 0; }
+
+    .fade-section { opacity: 0; transform: translateY(40px); transition: opacity 0.9s ease, transform 0.9s ease; }
+    .fade-section.visible { opacity: 1; transform: translateY(0); }
+
+    .card-tilt { transition: transform 0.5s cubic-bezier(0.23,1,0.32,1), box-shadow 0.5s ease; }
+    .card-tilt:hover { transform: perspective(800px) rotateY(-3deg) rotateX(2deg) scale(1.02); box-shadow: 12px 16px 40px rgba(230,188,140,0.08); }
+
+    .btn-glow { position: relative; overflow: hidden; transition: all 0.4s ease; }
+    .btn-glow::after { content: ''; position: absolute; inset: -2px; border-radius: inherit; background: linear-gradient(135deg, rgba(230,188,140,0.3), transparent, rgba(230,188,140,0.15)); opacity: 0; transition: opacity 0.4s ease; z-index: -1; }
+    .btn-glow:hover::after { opacity: 1; }
+    .btn-glow:hover { box-shadow: 0 0 30px rgba(230,188,140,0.15); }
+
+    .discover-link { position: relative; display: inline-block; }
+    .discover-link::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 1px; background: #E6BC8C; transition: width 0.4s ease; }
+    .discover-link:hover::after { width: 100%; }
+
+    .placeholder-img { position: relative; overflow: hidden; background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 40%, #1a1a1a 100%); }
+    .placeholder-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .placeholder-label { position: absolute; bottom: 8px; right: 10px; font-size: 9px; letter-spacing: 0.08em; color: rgba(245,243,239,0.25); z-index: 2; font-family: 'Syne', sans-serif; background: rgba(0,0,0,0.3); padding: 2px 6px; border-radius: 12px; pointer-events: none; }
+
+    .shadow-pattern { background: linear-gradient(135deg, #121212 0%, #1a1614 50%, #121212 100%); position: relative; overflow: hidden; }
+    .shadow-pattern::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 30% 50%, rgba(230,188,140,0.06) 0%, transparent 60%), radial-gradient(ellipse at 70% 30%, rgba(230,188,140,0.04) 0%, transparent 50%); }
+    .shadow-pattern::after {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 120px 200px at 15% 40%, rgba(230,188,140,0.07) 0%, transparent 100%),
+        radial-gradient(ellipse 80px 300px at 35% 20%, rgba(230,188,140,0.05) 0%, transparent 100%),
+        radial-gradient(ellipse 60px 250px at 55% 60%, rgba(230,188,140,0.06) 0%, transparent 100%),
+        radial-gradient(ellipse 100px 180px at 75% 35%, rgba(230,188,140,0.04) 0%, transparent 100%),
+        radial-gradient(ellipse 90px 280px at 90% 55%, rgba(230,188,140,0.05) 0%, transparent 100%);
+    }
+
+    .logo-mark { display: inline-flex; align-items: center; gap: 12px; cursor: pointer; }
+
+    @keyframes softPulse { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
+    .hero-glow { animation: softPulse 4s ease-in-out infinite; }
+
+    @font-face {
+      font-family: 'Zaslia';
+      src: url('fonts/Zaslia.otf') format('opentype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+</head>
+<body class="h-full">
+  <div id="app-wrapper" class="w-full h-full bg-brand-dark overflow-auto">
+    <!-- NAV -->
+<nav class="sticky top-0 z-10 w-full flex items-center justify-between px-6 md:px-12 lg:px-20 py-6 bg-brand-dark">        <div class="logo-mark cursor-pointer" onclick="document.getElementById('app-wrapper').scrollTo({top:0,behavior:'smooth'})">
+        <svg width="44" height="44" viewbox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="4" width="20" height="28" rx="2" fill="#F5F3EF" opacity="0.9" /> <rect x="20" y="12" width="20" height="28" rx="2" fill="#E6BC8C" opacity="0.7" /> <rect x="20" y="12" width="4" height="20" fill="#121212" opacity="0.85" /> <text x="10" y="24" font-family="Syne" font-weight="700" font-size="11" fill="#121212">L</text> <text x="28" y="32" font-family="Syne" font-weight="700" font-size="11" fill="#121212">S</text> <text x="19" y="28" font-family="Syne" font-weight="500" font-size="7" fill="#F5F3EF" opacity="0.7">&amp;</text></svg>
+        <span class="font-display text-brand-cream text-sm tracking-[0.3em] uppercase opacity-70">Lumis &amp; Shadow</span>
+      </div>
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#collection" class="font-display text-brand-cream text-xs tracking-[0.2em] uppercase opacity-50 hover:opacity-100 transition-opacity">Collection</a>
+        <a href="#about" class="font-display text-brand-cream text-xs tracking-[0.2em] uppercase opacity-50 hover:opacity-100 transition-opacity">Studio</a>
+        <a href="#footer" class="font-display text-brand-cream text-xs tracking-[0.2em] uppercase opacity-50 hover:opacity-100 transition-opacity">Contact</a>
+      </div>
+    </nav>
+
+    <!-- HERO – adjusted for laptop view -->
+    <section class="fade-section w-full px-6 md:px-12 lg:px-20 pt-6 pb-12 md:pt-8 md:pb-16">
+      <div class="flex flex-col md:flex-row items-center gap-8 md:gap-12 lg:gap-16">
+        <div class="w-full md:w-1/2 space-y-6">
+          <h1 id="hero-headline" class="font-display font-800 text-brand-cream text-4xl md:text-5xl lg:text-6xl leading-[1.05] tracking-tight">Light that sculpts<br>shadow.</h1>
+          <p id="hero-tagline" class="font-body text-brand-cream opacity-50 text-lg md:text-xl leading-relaxed max-w-md" style="font-weight:300;">Handcrafted luminaires and sculptural panels designed to transform light into living art on your walls.</p>
+          <div class="flex items-center gap-3 pt-2">
+            <div class="w-12 h-[1px] bg-brand-amber opacity-40"></div>
+            <span class="font-display text-brand-amber text-[10px] tracking-[0.35em] uppercase hero-glow">Est. 2019</span>
+          </div>
+        </div>
+        <div class="w-full md:w-1/2">
+          <!-- Image container: limited height to fit laptop screens, keeps aspect ratio -->
+<div class="placeholder-img rounded-sm aspect-[4/5] relative mx-auto" style="box-shadow: 20px 24px 60px rgba(0,0,0,0.5), -4px -4px 20px rgba(230,188,140,0.03);">            <!-- Replace src with your hero image. Recommended size: 1200x1500px (4:5 ratio) or 1500x2000px for sharpness -->
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'%3E%3Crect width='400' height='500' fill='%23222222'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' fill='%23E6BC8C' font-size='14' dy='.3em'%3EAdd photo%3C/text%3E%3C/svg%3E" alt="Hero lamp with shadow">
+            <span class="placeholder-label">replace with your photo</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLLECTION -->
+    <section id="collection" class="fade-section w-full px-6 md:px-12 lg:px-20 py-16 md:py-28">
+      <div class="flex items-center gap-4 mb-12 md:mb-16">
+        <div class="w-8 h-[1px] bg-brand-amber opacity-30"></div>
+        <span class="font-display text-brand-amber text-[10px] tracking-[0.4em] uppercase">Signature Pieces</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 lg:gap-10">
+        <!-- Card 1 -->
+        <div class="card-tilt group">
+          <div class="placeholder-img aspect-[3/4] rounded-sm mb-5 relative" style="box-shadow: 8px 12px 30px rgba(0,0,0,0.4);">
+            <!-- Replace src with cut-out pendant image. Recommended size: 800x1067px (3:4 ratio) or 1200x1600px -->
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400'%3E%3Crect width='300' height='400' fill='%23222222'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' fill='%23E6BC8C' font-size='12' dy='.3em'%3ECut-Out Pendant%3C/text%3E%3C/svg%3E" alt="Cut-Out Pendant">
+            <span class="placeholder-label">replace with your photo</span>
+          </div>
+          <h3 id="card1-title" class="font-display text-brand-cream text-base tracking-wide mb-2">Cut-Out Pendant</h3>
+          <a href="#" class="discover-link font-display text-brand-amber text-[10px] tracking-[0.3em] uppercase opacity-70 group-hover:opacity-100 transition-opacity" onclick="event.preventDefault()">Discover</a>
+        </div>
+        <!-- Card 2 -->
+        <div class="card-tilt group">
+          <div class="placeholder-img aspect-[3/4] rounded-sm mb-5 relative" style="box-shadow: 8px 12px 30px rgba(0,0,0,0.4);">
+            <!-- Replace src with layered panel image. Recommended size: 800x1067px (3:4 ratio) -->
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400'%3E%3Crect width='300' height='400' fill='%23222222'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' fill='%23E6BC8C' font-size='12' dy='.3em'%3ELayered Panel%3C/text%3E%3C/svg%3E" alt="Layered Panel Screen">
+            <span class="placeholder-label">replace with your photo</span>
+          </div>
+          <h3 id="card2-title" class="font-display text-brand-cream text-base tracking-wide mb-2">Layered Panel Screen</h3>
+          <a href="#" class="discover-link font-display text-brand-amber text-[10px] tracking-[0.3em] uppercase opacity-70 group-hover:opacity-100 transition-opacity" onclick="event.preventDefault()">Discover</a>
+        </div>
+        <!-- Card 3 -->
+        <div class="card-tilt group">
+          <div class="placeholder-img aspect-[3/4] rounded-sm mb-5 relative" style="box-shadow: 8px 12px 30px rgba(0,0,0,0.4);">
+            <!-- Replace src with shadow art image. Recommended size: 800x1067px (3:4 ratio) -->
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400'%3E%3Crect width='300' height='400' fill='%23222222'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' fill='%23E6BC8C' font-size='12' dy='.3em'%3EShadow Art%3C/text%3E%3C/svg%3E" alt="Shadow Art Frame">
+            <span class="placeholder-label">replace with your photo</span>
+          </div>
+          <h3 id="card3-title" class="font-display text-brand-cream text-base tracking-wide mb-2">Shadow Art Frame</h3>
+          <a href="#" class="discover-link font-display text-brand-amber text-[10px] tracking-[0.3em] uppercase opacity-70 group-hover:opacity-100 transition-opacity" onclick="event.preventDefault()">Discover</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHADOW PLAY FEATURE -->
+    <section class="fade-section shadow-pattern w-full px-6 md:px-12 lg:px-20 py-20 md:py-32">
+      <div class="relative z-10 max-w-2xl mx-auto text-center space-y-8">
+        <h2 id="feature-headline" class="font-display font-700 text-brand-cream text-3xl md:text-4xl lg:text-5xl tracking-tight">Where light becomes form.</h2>
+        <p class="font-body text-brand-cream opacity-40 text-lg leading-relaxed" style="font-weight:300;">Every Lumis &amp; Shadow piece is engineered not just to illuminate, but to project — casting intentional, evolving patterns that transform your walls into canvases of light and negative space.</p>
+        <div class="pt-4"><a href="#collection" class="btn-glow inline-block font-display text-brand-amber text-[10px] tracking-[0.35em] uppercase px-8 py-3 border border-brand-amber border-opacity-30 rounded-sm hover:text-brand-cream transition-colors" onclick="event.preventDefault()">Explore the collection</a></div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="fade-section w-full px-6 md:px-12 lg:px-20 py-16 md:py-28">
+      <div class="flex flex-col md:flex-row items-center gap-10 md:gap-16 lg:gap-24">
+        <div class="w-full md:w-1/2">
+          <div class="placeholder-img aspect-[4/5] rounded-sm relative" style="box-shadow: 16px 20px 50px rgba(0,0,0,0.5);">
+            <!-- Replace src with studio image. Recommended size: 1000x1250px (4:5 ratio) or 1500x1875px -->
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'%3E%3Crect width='400' height='500' fill='%23222222'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' fill='%23E6BC8C' font-size='14' dy='.3em'%3EStudio photo%3C/text%3E%3C/svg%3E" alt="Studio workspace">
+            <span class="placeholder-label">replace with your photo</span>
+          </div>
+        </div>
+        <div class="w-full md:w-1/2 space-y-6">
+          <div class="flex items-center gap-4 mb-2">
+            <div class="w-8 h-[1px] bg-brand-amber opacity-30"></div>
+            <span class="font-display text-brand-amber text-[10px] tracking-[0.4em] uppercase">Our Studio</span>
+          </div>
+          <h2 id="about-heading" class="font-display font-700 text-brand-cream text-2xl md:text-3xl lg:text-4xl tracking-tight leading-tight">Crafted in light<br>&amp; shadow</h2>
+          <p class="font-body text-brand-cream opacity-40 text-lg leading-relaxed" style="font-weight:300;">Born in Cairo, where ancient craftsmanship meets modern light, Lumis & Shadow is a studio dedicated to the art of sculptural illumination. Inspired by the shadows cast through mashrabiya screens and the timeless geometry of Egyptian design, we believe the space between light and object is where beauty lives — in the negative space, the cast pattern, the shadow that dances as the day turns.
+Every piece is hand‑assembled from sustainably sourced materials, precision‑cut to cast patterns unique to each design. No two shadows are identical.</p>
+          <p class="font-body text-brand-cream opacity-30 text-base leading-relaxed" style="font-weight:300;">Every piece is hand-assembled from sustainably sourced materials, precision-cut to cast patterns unique to each design. No two shadows are identical.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="footer" class="w-full px-6 md:px-12 lg:px-20 pt-12 pb-8">
+      <div class="w-full h-[1px] bg-brand-cream opacity-[0.07] mb-10"></div>
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <p class="font-display text-brand-cream opacity-25 text-[10px] tracking-[0.2em]">© 2024 Lumis &amp; Shadow. All rights reserved.</p>
+        <a href="mailto:studio@lumisandshadow.com" class="font-body text-brand-cream opacity-30 text-sm hover:opacity-60 transition-opacity" style="font-weight:300;">studio@lumisandshadow.com</a>
+        <div class="flex items-center gap-5">
+          <a href="#" class="text-brand-cream opacity-25 hover:opacity-70 hover:text-brand-amber transition-all" onclick="event.preventDefault()" aria-label="Pinterest"><i data-lucide="pin" style="width:16px;height:16px;"></i></a>
+          <a href="#" class="text-brand-cream opacity-25 hover:opacity-70 hover:text-brand-amber transition-all" onclick="event.preventDefault()" aria-label="Instagram"><i data-lucide="instagram" style="width:16px;height:16px;"></i></a>
+          <a href="#" class="text-brand-cream opacity-25 hover:opacity-70 hover:text-brand-amber transition-all" onclick="event.preventDefault()" aria-label="Behance"><i data-lucide="palette" style="width:16px;height:16px;"></i></a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    // Scroll fade-in animation
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }});
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.fade-section').forEach(s => observer.observe(s));
+
+    // Scroll to top when logo is clicked (already handled inline, but keep as fallback)
+    document.querySelectorAll('.logo-mark').forEach(el => {
+      el.addEventListener('click', (e) => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+    document.querySelectorAll('.logo-mark').forEach(el => {
+  el.addEventListener('click', (e) => {
+    document.getElementById('app-wrapper').scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+  </script>
+</body>
+</html>
